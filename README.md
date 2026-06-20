@@ -50,10 +50,19 @@ python3 app.py
 
 詳細は `api.yml` を参照。
 
+## テスト
+
+mongomock を使い、MongoDB を起動せずに API をテストできる。
+
+```sh
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+```
+
 ## 既知の課題 / これからやること
 
 - [ ] 依存を最新の Flask / PyMongo へ移行（現状は互換性のためバージョン固定。`Collection.insert()` や `JSON_AS_ASCII` が最新では非対応）
 - [ ] `username` がフロント側でハードコード（`neso`）。認証 / ユーザー管理が未実装
 - [x] MongoDB 接続情報のハードコードを環境変数化（`config.py` + `.env`）
-- [ ] テストが無い
+- [x] テスト基盤（pytest + mongomock）
 - [ ] カメラでスキャンした ISBN を検索フローへ連携する処理が未接続
