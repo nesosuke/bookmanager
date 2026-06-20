@@ -9,6 +9,24 @@
 
 <body>
     <h1>bookmanager</h1>
+
+    <div id="authBar">
+        <div id="loginForm">
+            <form name='login'>
+                <input type="text" name="username" placeholder="ユーザー名">
+                <input type="password" name="password" placeholder="パスワード">
+                <input type="button" onclick="login()" value="ログイン">
+                <input type="button" onclick="register()" value="新規登録">
+            </form>
+            <span id="authMessage"></span>
+        </div>
+        <div id="currentUser" style="display:none">
+            <span id="currentUsername"></span> でログイン中
+            <input type="button" onclick="logout()" value="ログアウト">
+        </div>
+    </div>
+    <hr>
+
     <p>
     <form name='inputISBN'>
         <input type="text" name="isbn" placeholder="ISBNで検索">

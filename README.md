@@ -46,7 +46,11 @@ python3 app.py
 | GET | `/api/v1/book/<isbn>` | 書誌情報（無ければ NDL から取得しキャッシュ） |
 | GET | `/api/v1/book/search?title=` | DB 内の書名検索 |
 | GET | `/api/v1/book/search/more?title=` | NDL からの追加検索 |
-| POST | `/api/v1/record` | 読書ステータスの記録 |
+| POST | `/api/v1/record` | 読書ステータスの記録（ログイン必須・ユーザーはセッション） |
+| POST | `/api/v1/auth/register` | アカウント登録 |
+| POST | `/api/v1/auth/login` | ログイン（セッション開始） |
+| POST | `/api/v1/auth/logout` | ログアウト |
+| GET | `/api/v1/auth/me` | ログイン中のユーザー |
 
 詳細は `api.yml` を参照。
 
@@ -62,7 +66,7 @@ pytest
 ## 既知の課題 / これからやること
 
 - [ ] 依存を最新の Flask / PyMongo へ移行（現状は互換性のためバージョン固定。`Collection.insert()` や `JSON_AS_ASCII` が最新では非対応）
-- [ ] `username` がフロント側でハードコード（`neso`）。認証 / ユーザー管理が未実装
+- [x] `username` のハードコード解消。アカウント登録 + セッションログイン（`auth.py`、パスワードは werkzeug でハッシュ化）
 - [x] MongoDB 接続情報のハードコードを環境変数化（`config.py` + `.env`）
 - [x] テスト基盤（pytest + mongomock）
 - [x] カメラでスキャンした ISBN を検索フローへ連携（`/?isbn=` でトップへ受け渡し）

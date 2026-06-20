@@ -1,15 +1,17 @@
 #!/usr/bin/python3
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session, jsonify
 from flask_pymongo import PyMongo
 from flask_cors import CORS
 import requests
 import user
 import book
+import auth
 import config
 import json
 
 app = Flask(__name__)
-CORS(app)
+# supports_credentials so the browser sends the session cookie on API calls
+CORS(app, supports_credentials=True)
 
 app.secret_key = config.SECRET_KEY
 app.config["MONGO_URI"] = config.MONGO_URI
@@ -57,15 +59,52 @@ def bookinfo(isbn):
     return json.dumps(data)
 
 
-# record reading status
+# record reading status (for the logged-in user)
 @app.route('/api/v1/record', methods=['POST'])
 def record():
-    data = request.data.decode('utf-8')
-    data = json.loads(data)
-    username = data['username']
+    username = session.get('username')
+    if not username:
+        return jsonify({"error": "login required"}), 401
+    data = json.loads(request.data.decode('utf-8'))
     status = data['status']
     isbn = data['isbn']
     return user.update_userdata(username, status, isbn)
+
+
+# Auth section
+# register a new account
+@app.route('/api/v1/auth/register', methods=['POST'])
+def auth_register():
+    data = request.get_json(force=True, silent=True) or {}
+    result = auth.register_user(data.get('username'), data.get('password'))
+    return jsonify(result), (200 if result['ok'] else 400)
+
+
+# log in and start a session
+@app.route('/api/v1/auth/login', methods=['POST'])
+def auth_login():
+    data = request.get_json(force=True, silent=True) or {}
+    username = data.get('username')
+    if auth.verify_user(username, data.get('password')):
+        session['username'] = username
+        return jsonify({"ok": True, "username": username})
+    return jsonify({"ok": False, "error": "invalid credentials"}), 401
+
+
+# end the session
+@app.route('/api/v1/auth/logout', methods=['POST'])
+def auth_logout():
+    session.pop('username', None)
+    return jsonify({"ok": True})
+
+
+# return the currently logged-in user
+@app.route('/api/v1/auth/me')
+def auth_me():
+    username = session.get('username')
+    if username:
+        return jsonify({"username": username})
+    return jsonify({"username": None}), 401
 
 
 # search ISBN from DB

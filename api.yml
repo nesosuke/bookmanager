@@ -12,7 +12,73 @@ tags:
   - name: "user"
   - name: "book"
   - name: "record"
+  - name: "auth"
 paths:
+  /api/v1/auth/register:
+    post:
+      tags:
+        - "auth"
+      summary: "アカウント登録"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: "ok"
+        "400":
+          description: "username が空 / 既に使用済み"
+  /api/v1/auth/login:
+    post:
+      tags:
+        - "auth"
+      summary: "ログイン（セッション開始）"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: "ok"
+        "401":
+          description: "認証失敗"
+  /api/v1/auth/logout:
+    post:
+      tags:
+        - "auth"
+      summary: "ログアウト（セッション終了）"
+      responses:
+        "200":
+          description: "ok"
+  /api/v1/auth/me:
+    get:
+      tags:
+        - "auth"
+      summary: "ログイン中のユーザーを返す"
+      responses:
+        "200":
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  username:
+                    type: string
+        "401":
+          description: "未ログイン"
   /api/v1/user/{username}:
     get:
       summary: "読了数"
@@ -75,39 +141,26 @@ paths:
 
   /api/v1/record:
     post:
-      summary: "記録する"
+      summary: "記録する（ログイン必須。ユーザーはセッションから取得）"
       tags:
         - "record"
-      # parameters:
-      #   - name: userid
-      #     in: path
-      #     required: true
-      #     schema:
-      #       type: string
       requestBody:
         content:
           application/json:
             schema:
               type: object
               properties:
-                username:
-                  type: string
                 status:
                   type: string
                   description: "read or reading or unread or wish"
-                # record_at:
-                #   type: string
-                #   format: "date-time"
-                #   description: "更新日時(ISO-8601)，指定なければサーバータイム"
                 isbn:
                   type: string
                   description: "ISBN"
-                # note:
-                #   description: メモ
-                #   type: string
       responses:
         "200":
           description: "ok"
+        "401":
+          description: "未ログイン"
   /api/v1/user/{username}/{isbn}:
     get:
       tags:

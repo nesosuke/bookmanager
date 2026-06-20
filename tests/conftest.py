@@ -8,6 +8,7 @@ import mongomock
 import pytest
 
 import app as app_module
+import auth
 import book
 import user
 
@@ -25,6 +26,7 @@ def mongo_db(monkeypatch):
     fake = _FakeMongo(db)
     monkeypatch.setattr(user, "mongo", fake)
     monkeypatch.setattr(book, "mongo", fake)
+    monkeypatch.setattr(auth, "mongo", fake)
     return db
 
 
