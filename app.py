@@ -5,14 +5,14 @@ from flask_cors import CORS
 import requests
 import user
 import book
+import config
 import json
 
 app = Flask(__name__)
 CORS(app)
 
-app.secret_key = 'super secret string'  # Change this!
-app.config["MONGO_URI"] = "mongodb://localhost:27017/bookmeter"
-app.config['JSON_AS_ASCII'] = False
+app.secret_key = config.SECRET_KEY
+app.config["MONGO_URI"] = config.MONGO_URI
 mongo = PyMongo(app)
 
 

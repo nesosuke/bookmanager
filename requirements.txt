@@ -5,6 +5,7 @@ pymongo>=4.6,<5
 requests>=2.31
 beautifulsoup4>=4.12
 lxml>=5
+python-dotenv>=1.0
 
 # Used only by camera.py (standalone barcode reader).
 # Requires the zbar shared library on the host (e.g. `apt install libzbar0`).

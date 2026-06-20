@@ -3,11 +3,11 @@ from flask import Flask
 from flask_pymongo import PyMongo
 from bs4 import BeautifulSoup
 import requests
+import config
 
 app = Flask(__name__)
-app.secret_key = 'super secret string'  # Change this!
-app.config["MONGO_URI"] = "mongodb://localhost:27017/bookmeter"
-app.config['JSON_AS_ASCII'] = False
+app.secret_key = config.SECRET_KEY
+app.config["MONGO_URI"] = config.MONGO_URI
 mongo = PyMongo(app)
 
 requests.packages.urllib3.disable_warnings()

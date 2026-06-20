@@ -26,6 +26,9 @@ pip install -r requirements.txt
 
 MongoDB をローカルで起動しておく（デフォルトで `mongodb://localhost:27017/bookmeter` に接続）。
 
+接続先や secret_key を変えたい場合は `.env.example` を `.env` にコピーして編集する
+（`MONGO_URI` / `SECRET_KEY` を環境変数でも指定可能。`.env` は gitignore 済み）。
+
 ## 起動
 
 ```sh
@@ -51,6 +54,6 @@ python3 app.py
 
 - [ ] 依存を最新の Flask / PyMongo へ移行（現状は互換性のためバージョン固定。`Collection.insert()` や `JSON_AS_ASCII` が最新では非対応）
 - [ ] `username` がフロント側でハードコード（`neso`）。認証 / ユーザー管理が未実装
-- [ ] MongoDB 接続情報のハードコードを環境変数化
+- [x] MongoDB 接続情報のハードコードを環境変数化（`config.py` + `.env`）
 - [ ] テストが無い
 - [ ] カメラでスキャンした ISBN を検索フローへ連携する処理が未接続
