@@ -11,7 +11,12 @@ app.config['JSON_AS_ASCII'] = False
 mongo = PyMongo(app)
 
 requests.packages.urllib3.disable_warnings()
-requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS += ':HIGH:!DH:!aNULL'
+try:
+    # Legacy workaround for the NDL TLS endpoint. urllib3 >= 2.0 removed
+    # DEFAULT_CIPHERS (and modern OpenSSL no longer needs this), so guard it.
+    requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS += ':HIGH:!DH:!aNULL'
+except AttributeError:
+    pass
 
 
 def bs4totext(bs4object, default_value=""):

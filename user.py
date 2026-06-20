@@ -15,7 +15,7 @@ def create_user(username):
     isExist = mongo.db.status.find_one({"username": username})
     if isExist is None:  # usernameに空きがある
         new_userdata = {"username": username}
-        mongo.db.status.insert(new_userdata)
+        mongo.db.status.insert_one(new_userdata)
         result = "userdata is created!"
     else:
         result = "this username is not available."

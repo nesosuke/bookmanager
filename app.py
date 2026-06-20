@@ -1,7 +1,6 @@
 #!/usr/bin/python3
 from flask import Flask, render_template, request
 from flask_pymongo import PyMongo
-from pymongo.message import query
 from flask_cors import CORS
 import requests
 import user
