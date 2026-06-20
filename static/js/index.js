@@ -49,3 +49,12 @@ async function fetchReadingStatus() {
 function handleOnClick() {
     Promise.all([findBookinfo(), fetchReadingStatus()]).then((values) => { console.log(values) });
 }
+
+// When arriving from the camera page (/?isbn=...), prefill and search automatically.
+window.addEventListener('DOMContentLoaded', () => {
+    const isbn = new URLSearchParams(window.location.search).get('isbn');
+    if (isbn) {
+        document.forms.inputISBN.isbn.value = isbn;
+        handleOnClick();
+    }
+});

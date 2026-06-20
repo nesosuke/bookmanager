@@ -13,9 +13,14 @@
 <body>
     <div id="scanner-container"></div>
     <input type="button" id="btn" value="Start/Stop the scanner" />
-    
-    <script src="../static/js/camera.js"></script>
+
+    <div id="result">
+        検出ISBN: <span id="detected-isbn"></span>
+        <a id="lookup-link" href="#" style="display:none">この本を調べる</a>
+    </div>
+
     <script type="text/javascript" src="https://serratus.github.io/quaggaJS/examples/js/quagga.min.js"></script>
+    <script src="../static/js/camera.js"></script>
 </body>
 
 </html>

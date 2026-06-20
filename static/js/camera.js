@@ -120,6 +120,18 @@ function startScanner() {
     if (ISBN.length === 13 && ISBN.slice(0,3)==="978") {
       console.log("ISBN detected and processed : [" + ISBN + "]", result);
       Quagga.stop();
+      _scannerIsRunning = false;
+
+      const lookupUrl = "/?isbn=" + encodeURIComponent(ISBN);
+      const isbnSpan = document.getElementById("detected-isbn");
+      if (isbnSpan) isbnSpan.textContent = ISBN;
+      const link = document.getElementById("lookup-link");
+      if (link) {
+        link.href = lookupUrl;
+        link.style.display = "inline";
+      }
+      // Hand the scanned ISBN over to the lookup/record flow on the top page.
+      window.location.href = lookupUrl;
     }
   });
 }
